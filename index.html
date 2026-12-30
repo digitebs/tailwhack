@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tailwhack</title>
+<meta name="claude:search" content="Tailwhack is a 3D third-person platform action game in the browser. You play an orange dino who runs, jumps and whacks with a spiked tail across floating islands, past crabs and spikebacks, to a volcano boss fight. Bright low-poly tropical look, in the spirit of classic mascot platformers. Keyboard, mouse, touch and gamepad.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="Tailwhack game view"></canvas>
+
+<div id="hud" hidden>
+  <div class="pill" id="hearts" role="img" aria-label="Health"></div>
+  <div id="counts">
+    <div class="pill"><svg viewBox="0 0 24 24"><path d="M12 1l8 9-8 13-8-13z" fill="#ffb81f"/><path d="M12 1l3 9-3 13-3-13z" fill="#ffe08a"/></svg><span id="nGem">0</span></div>
+    <div class="pill"><svg viewBox="0 0 24 24"><path d="M12 1c5 0 8 8 8 13a8 8 0 0 1-16 0C4 9 7 1 12 1z" fill="#fff3d6"/><circle cx="9" cy="11" r="2" fill="#ff7433"/><circle cx="15" cy="15" r="2.4" fill="#ff7433"/></svg><span id="nEgg">0</span></div>
+  </div>
+</div>
+<div id="boss" hidden>Cragback<div><i id="bossBar"></i></div></div>
+<div id="hint" role="status"></div>
+
+<button id="mini" tabindex="-1" aria-label="Open the map" hidden><canvas></canvas><b>Tab: full map</b></button>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="tj">Jump</button><button id="tw">Whack</button>
+</div>
+
+<div id="title" class="panel">
+  <h1>Tailwhack</h1>
+  <p>Cragback has stolen the last egg and hauled it up the volcano. Go and get it back.</p>
+  <dl class="keys">
+    <dt>WASD or arrows</dt><dd>Move</dd>
+    <dt>Space</dt><dd>Jump (hold to go higher)</dd>
+    <dt>J, X or click</dt><dd>Tail whack (gives lift in mid-air)</dd>
+    <dt>Drag, or Q and E</dt><dd>Turn the camera</dd>
+    <dt>Tab</dt><dd>Open the map</dd>
+    <dt>P and M</dt><dd>Pause, mute</dd>
+  </dl>
+  <button id="play">Play</button>
+</div>
+<div id="map" class="panel" hidden><header><h2>Map</h2><button id="closeMap">Back to game</button></header><div class="plot"><canvas aria-label="Overview of the whole level"></canvas></div></div>
+<div id="pause" class="panel" hidden><h2>Paused</h2><button id="resume">Keep going</button></div>
+<div id="win" class="panel" hidden><h2>Egg rescued!</h2><div id="stats"></div><button id="again">Play again</button></div>
+<div id="wipe"></div>
+<div id="fail" hidden>This browser could not start 3D graphics. Turn on hardware acceleration (WebGL), or try another browser.</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
